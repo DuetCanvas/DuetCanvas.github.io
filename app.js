@@ -1,4 +1,21 @@
 (() => {
+  // --- Theme toggle (Dark / Light mode) ---
+  const themeToggle = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("duet_site_theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("duet_site_theme", next);
+    });
+  }
+
+  // --- Interactive v2 Canvas Demo ---
   const canvas = document.getElementById("demoCanvas");
   const ctx = canvas.getContext("2d");
   const hint = document.getElementById("canvasHint");
@@ -6,17 +23,35 @@
   const simLabel = document.getElementById("simLabel");
   const simDot = document.getElementById("simDot");
   const bgSelect = document.getElementById("bgSelect");
+  const solidPicker = document.getElementById("solidColorPicker");
+  const bgPhotoInput = document.getElementById("bgPhotoInput");
+  const layerPhotoInput = document.getElementById("layerPhotoInput");
+  const addTextBtn = document.getElementById("addTextBtn");
   const sizeInput = document.getElementById("brushSize");
   const undoBtn = document.getElementById("undoBtn");
   const clearBtn = document.getElementById("clearBtn");
   const simPartnerBtn = document.getElementById("simPartnerBtn");
 
+  const layerBar = document.getElementById("layerBar");
+  const layerScaleDown = document.getElementById("layerScaleDown");
+  const layerScaleUp = document.getElementById("layerScaleUp");
+  const layerRotate = document.getElementById("layerRotate");
+  const layerDelete = document.getElementById("layerDelete");
+  const layerDone = document.getElementById("layerDone");
+
   let activeBrush = "gouache";
   let activeColor = "#D45D53";
   let activeBg = "warm_linen";
+  let solidColor = solidPicker.value || "#FCE4DF";
+  let customBgImage = null;
+
   let drawing = false;
+  let draggingLayer = null;
+  let dragOffset = { x: 0, y: 0 };
   let currentStroke = null;
   let strokes = [];
+  let layers = []; // { id, type: 'text'|'image', x, y, scale, rotation, text, color, img }
+  let selectedLayerId = null;
   let simRunning = false;
 
   const textures = {};
@@ -35,14 +70,27 @@
     };
   });
 
+  function drawCover(img) {
+    const { width, height } = canvas;
+    const scale = Math.max(width / img.width, height / img.height);
+    const sw = img.width * scale;
+    const sh = img.height * scale;
+    ctx.drawImage(img, (width - sw) / 2, (height - sh) / 2, sw, sh);
+  }
+
   function drawBackground() {
     const { width, height } = canvas;
+    if (activeBg === "image" && customBgImage) {
+      drawCover(customBgImage);
+      return;
+    }
+    if (activeBg === "solid") {
+      ctx.fillStyle = solidColor;
+      ctx.fillRect(0, 0, width, height);
+      return;
+    }
     if (textures[activeBg]) {
-      const img = textures[activeBg];
-      const scale = Math.max(width / img.width, height / img.height);
-      const sw = img.width * scale;
-      const sh = img.height * scale;
-      ctx.drawImage(img, (width - sw) / 2, (height - sh) / 2, sw, sh);
+      drawCover(textures[activeBg]);
       return;
     }
 
@@ -163,11 +211,90 @@
     ctx.restore();
   }
 
+  function getLayerBounds(layer) {
+    if (layer.type === "image" && layer.img) {
+      const base = 190 * layer.scale;
+      const ratio = layer.img.width / Math.max(1, layer.img.height);
+      const w = ratio >= 1 ? base : base * ratio;
+      const h = ratio >= 1 ? base / ratio : base;
+      return { w, h };
+    }
+    ctx.save();
+    ctx.font = `600 ${Math.round(34 * layer.scale)}px "Playfair Display", Georgia, serif`;
+    const m = ctx.measureText(layer.text);
+    ctx.restore();
+    return { w: Math.max(80, m.width + 38 * layer.scale), h: 58 * layer.scale };
+  }
+
+  function drawLayer(layer) {
+    const { w, h } = getLayerBounds(layer);
+    const isSelected = layer.id === selectedLayerId;
+
+    ctx.save();
+    ctx.translate(layer.x, layer.y);
+    ctx.rotate((layer.rotation * Math.PI) / 180);
+
+    if (layer.type === "image" && layer.img) {
+      ctx.shadowColor = "rgba(0,0,0,0.28)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      const r = 16;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, r);
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(layer.img, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "rgba(255, 252, 248, 0.92)";
+      ctx.shadowColor = "rgba(0,0,0,0.16)";
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, 18 * layer.scale);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.font = `600 ${Math.round(34 * layer.scale)}px "Playfair Display", Georgia, serif`;
+      ctx.fillStyle = layer.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(layer.text, 0, 2);
+    }
+
+    if (isSelected) {
+      ctx.strokeStyle = "#D45D53";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12, 18);
+      ctx.stroke();
+      const corners = [
+        [-w / 2 - 6, -h / 2 - 6],
+        [w / 2 + 6, -h / 2 - 6],
+        [-w / 2 - 6, h / 2 + 6],
+        [w / 2 + 6, h / 2 + 6],
+      ];
+      corners.forEach(([cx, cy]) => {
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+    ctx.restore();
+  }
+
+  function updateLayerBar() {
+    layerBar.hidden = !selectedLayerId;
+  }
+
   function redraw() {
     drawBackground();
     strokes.forEach(drawStroke);
     if (currentStroke) drawStroke(currentStroke);
-    hint.classList.toggle("hidden", strokes.length > 0 || Boolean(currentStroke));
+    layers.forEach(drawLayer);
+    hint.classList.toggle("hidden", strokes.length > 0 || layers.length > 0 || Boolean(currentStroke));
+    updateLayerBar();
   }
 
   function getPoint(e) {
@@ -180,9 +307,36 @@
     };
   }
 
+  function hitTestLayer(pt) {
+    for (let i = layers.length - 1; i >= 0; i--) {
+      const layer = layers[i];
+      const { w, h } = getLayerBounds(layer);
+      const dx = pt.x - layer.x;
+      const dy = pt.y - layer.y;
+      const rad = Math.hypot(w, h) * 0.45;
+      if (Math.hypot(dx, dy) <= rad) return layer;
+    }
+    return null;
+  }
+
   function startDraw(e) {
     e.preventDefault();
     const pt = getPoint(e);
+    const hit = hitTestLayer(pt);
+    if (hit) {
+      selectedLayerId = hit.id;
+      draggingLayer = hit;
+      dragOffset = { x: pt.x - hit.x, y: pt.y - hit.y };
+      redraw();
+      return;
+    }
+
+    if (selectedLayerId) {
+      selectedLayerId = null;
+      redraw();
+      return;
+    }
+
     if (activeBrush === "heart") {
       strokes.push({
         brush: "heart",
@@ -204,6 +358,14 @@
   }
 
   function moveDraw(e) {
+    if (draggingLayer) {
+      e.preventDefault();
+      const pt = getPoint(e);
+      draggingLayer.x = pt.x - dragOffset.x;
+      draggingLayer.y = pt.y - dragOffset.y;
+      redraw();
+      return;
+    }
     if (!drawing || !currentStroke) return;
     e.preventDefault();
     currentStroke.points.push(getPoint(e));
@@ -211,6 +373,7 @@
   }
 
   function endDraw() {
+    draggingLayer = null;
     if (!drawing) return;
     drawing = false;
     if (currentStroke) {
@@ -224,11 +387,23 @@
   window.addEventListener("pointermove", moveDraw);
   window.addEventListener("pointerup", endDraw);
 
+  canvas.addEventListener("wheel", (e) => {
+    if (!selectedLayerId) return;
+    const layer = layers.find((l) => l.id === selectedLayerId);
+    if (!layer) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.08 : 0.92;
+    layer.scale = Math.min(2.8, Math.max(0.4, layer.scale * factor));
+    redraw();
+  }, { passive: false });
+
   document.querySelectorAll("[data-brush]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("[data-brush]").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeBrush = btn.dataset.brush;
+      selectedLayerId = null;
+      redraw();
     });
   });
 
@@ -245,13 +420,107 @@
     redraw();
   });
 
+  solidPicker.addEventListener("input", () => {
+    solidColor = solidPicker.value;
+    activeBg = "solid";
+    bgSelect.value = "solid";
+    redraw();
+  });
+
+  bgPhotoInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        customBgImage = img;
+        activeBg = "image";
+        redraw();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  addTextBtn.addEventListener("click", () => {
+    const note = window.prompt("Type text to place on the canvas:", "Good morning ♥");
+    if (!note || !note.trim()) return;
+    const id = `t_${Date.now()}`;
+    layers.push({
+      id,
+      type: "text",
+      text: note.trim().slice(0, 60),
+      color: activeColor,
+      x: canvas.width * 0.5,
+      y: canvas.height * 0.45,
+      scale: 1,
+      rotation: -2,
+    });
+    selectedLayerId = id;
+    redraw();
+  });
+
+  layerPhotoInput.addEventListener("change", (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const id = `i_${Date.now()}`;
+        layers.push({
+          id,
+          type: "image",
+          img,
+          x: canvas.width * 0.5,
+          y: canvas.height * 0.5,
+          scale: 1,
+          rotation: 0,
+        });
+        selectedLayerId = id;
+        redraw();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  layerScaleDown.addEventListener("click", () => {
+    const l = layers.find((x) => x.id === selectedLayerId);
+    if (l) { l.scale = Math.max(0.4, l.scale * 0.85); redraw(); }
+  });
+  layerScaleUp.addEventListener("click", () => {
+    const l = layers.find((x) => x.id === selectedLayerId);
+    if (l) { l.scale = Math.min(2.8, l.scale * 1.18); redraw(); }
+  });
+  layerRotate.addEventListener("click", () => {
+    const l = layers.find((x) => x.id === selectedLayerId);
+    if (l) { l.rotation += 15; redraw(); }
+  });
+  layerDelete.addEventListener("click", () => {
+    layers = layers.filter((x) => x.id !== selectedLayerId);
+    selectedLayerId = null;
+    redraw();
+  });
+  layerDone.addEventListener("click", () => {
+    selectedLayerId = null;
+    redraw();
+  });
+
   undoBtn.addEventListener("click", () => {
-    strokes.pop();
+    if (strokes.length > 0) strokes.pop();
+    else if (layers.length > 0) {
+      const removed = layers.pop();
+      if (removed.id === selectedLayerId) selectedLayerId = null;
+    }
     redraw();
   });
 
   clearBtn.addEventListener("click", () => {
     strokes = [];
+    layers = [];
+    selectedLayerId = null;
     redraw();
   });
 
@@ -283,10 +552,8 @@
       const y = cy - scale * (0.98 * Math.cos(t) - 0.35 * Math.cos(2 * t) - 0.14 * Math.cos(3 * t));
       stroke.points.push({ x, y });
 
-      const pctX = (x / canvas.width) * 100;
-      const pctY = (y / canvas.height) * 100;
-      simCursor.style.left = `${pctX}%`;
-      simCursor.style.top = `${pctY}%`;
+      simCursor.style.left = `${(x / canvas.width) * 100}%`;
+      simCursor.style.top = `${(y / canvas.height) * 100}%`;
       redraw();
 
       step += 1;

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Duet Canvas — One Living Canvas for Two Hands</title>
-  <meta name="description" content="An interactive shared touch-painting studio, live Android wallpaper, and tap-to-paint home widget for couples." />
+  <meta name="description" content="An interactive shared touch-painting studio, live Android wallpaper, and tap-to-paint home widget for couples—now with Dark Mode, solid &amp; photo backgrounds, and draggable text &amp; photo layers." />
   <link rel="icon" type="image/jpeg" href="./assets/icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,13 +20,25 @@
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#features">Features</a>
+        <a href="#whats-new">What&rsquo;s New</a>
         <a href="#playground">Try Canvas</a>
         <a href="#backdrops">Backdrops</a>
         <a href="#install">Install</a>
       </nav>
-      <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-sm">
-        Download APK
-      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-sm">
+          Download APK
+        </a>
+      </div>
     </div>
   </header>
 
@@ -37,11 +49,11 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="status-dot"></span>
-            Android Live Wallpaper &amp; Shared Studio
+            Version 2 &middot; Android Live Wallpaper &amp; Shared Studio
           </div>
           <h1>One living canvas for <em>two hands</em>.</h1>
           <p class="hero-subtitle">
-            Paint together in real time with expressive brushes, love stamps, and switchable paper textures. Every stroke updates live on both phones—inside the studio, on your Android live wallpaper, and inside your tap-to-paint home widget.
+            Paint together in real time with expressive brushes, love stamps, styled text notes, and imported photos. Switch between artistic textures, solid uni-colors, or a synced shared photo background—in Light or Dark Mode.
           </p>
           <div class="hero-actions">
             <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-lg">
@@ -50,12 +62,12 @@
                 <path d="m7 10 5 5 5-5" />
                 <path d="M5 21h14" />
               </svg>
-              Download Android APK
+              Download v2 Android APK
             </a>
             <a href="#playground" class="btn btn-ghost btn-lg">Try live demo</a>
           </div>
           <p class="hero-meta">
-            Android 7.0+ (API 24) &middot; Version 1.0 &middot; ~29 MB &middot; Google Sign-In ready
+            Android 7.0+ (API 24) &middot; Version 2.0 &middot; ~29 MB &middot; Google Sign-In ready
           </p>
         </div>
 
@@ -67,12 +79,14 @@
                 <span class="status-dot dot-indigo"></span>
                 <span>Maya &middot; Painting&hellip;</span>
               </div>
+              <div class="phone-note-sticker" aria-hidden="true">Good morning &hearts;</div>
               <div class="floating-cursor" aria-hidden="true">
                 <span class="cursor-ring"></span>
                 <span class="cursor-tag">Maya</span>
               </div>
               <div class="phone-dock" aria-hidden="true">
                 <span class="dock-dot active"></span>
+                <span class="dock-dot"></span>
                 <span class="dock-dot"></span>
                 <span class="dock-dot"></span>
                 <span class="dock-dot"></span>
@@ -87,6 +101,35 @@
               <span>Tap to paint</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's New in v2 -->
+    <section class="section section-tinted" id="whats-new">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker">New in Version 2</span>
+          <h2>Richer layers, sharper contrast, built for day &amp; night.</h2>
+          <p>Every tool requested for our second release is synced live between both phones, your live wallpaper, and your home widget.</p>
+        </div>
+
+        <div class="new-grid">
+          <article class="new-card">
+            <span class="badge-new">UI Fix &amp; Theme</span>
+            <h3>Crisp Visibility &amp; Dark Mode</h3>
+            <p>High-contrast ink pairings guarantee every button, tray, and pill stays razor-sharp on light paper and dark velvet—plus a persisted Dark Mode toggle across the app.</p>
+          </article>
+          <article class="new-card">
+            <span class="badge-new">Backgrounds</span>
+            <h3>Solid Uni-Color &amp; Photo Import</h3>
+            <p>Pick from 16 solid uni-color palettes or import any photo straight from the Android Photo Picker. Both phones see the new backdrop immediately.</p>
+          </article>
+          <article class="new-card">
+            <span class="badge-new">Layers</span>
+            <h3>Draggable Text &amp; Image Stickers</h3>
+            <p>Write styled notes (Serif, Modern, or Mono with optional frosted pills) and import photos onto the canvas. Drag, pinch to scale, rotate, edit, or remove anytime.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -115,11 +158,11 @@
           <article class="feature-card">
             <div class="feature-icon icon-indigo">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                <path d="M4 7V4h16v3M9 20h6M12 4v16" />
               </svg>
             </div>
-            <h3>Real-Time Partner Presence</h3>
-            <p>Watch your partner&rsquo;s animated cursor glide across the canvas as they draw, feel gentle haptic pulses for new love stamps, and undo your own strokes cleanly.</p>
+            <h3>Text &amp; Photo Layers</h3>
+            <p>Drop custom text notes or photos anywhere on the canvas. Drag to position, pinch to resize, twist to rotate, or use the accessible transform toolbar.</p>
           </article>
 
           <article class="feature-card">
@@ -131,7 +174,7 @@
               </svg>
             </div>
             <h3>Live Wallpaper Service</h3>
-            <p>Set Duet Canvas as your Android live background so every doodle and backdrop switch updates automatically on your home and lock screen—with soft touch ripples.</p>
+            <p>Set Duet Canvas as your Android live background so every doodle, photo layer, and backdrop switch updates automatically on your home screen.</p>
           </article>
 
           <article class="feature-card">
@@ -177,8 +220,8 @@
       <div class="container">
         <div class="section-header">
           <span class="kicker">Interactive preview</span>
-          <h2>Test the canvas right here.</h2>
-          <p>Drag across the paper below to paint with Duet Canvas brush moods, switch palettes, drop a heart stamp, or preview a simulated partner brushstroke.</p>
+          <h2>Test the v2 canvas right here.</h2>
+          <p>Paint with brushes, pick a solid uni-color or import a background image, add movable text notes or photo stickers, and drag/scale/rotate them on the canvas.</p>
         </div>
 
         <div class="playground-shell">
@@ -192,7 +235,14 @@
               <span class="cursor-ring"></span>
               <span class="cursor-tag">Partner</span>
             </div>
-            <div class="canvas-hint" id="canvasHint">Draw here with mouse or touch</div>
+            <div class="layer-bar" id="layerBar" hidden>
+              <button type="button" class="btn-tool btn-compact" id="layerScaleDown" aria-label="Scale down">&minus;</button>
+              <button type="button" class="btn-tool btn-compact" id="layerScaleUp" aria-label="Scale up">+</button>
+              <button type="button" class="btn-tool btn-compact" id="layerRotate" aria-label="Rotate layer">&#8635; 15&deg;</button>
+              <button type="button" class="btn-tool btn-compact btn-danger" id="layerDelete" aria-label="Delete layer">Delete</button>
+              <button type="button" class="btn-tool btn-compact btn-done" id="layerDone">Done</button>
+            </div>
+            <div class="canvas-hint" id="canvasHint">Draw here, add text, or import a photo</div>
           </div>
 
           <div class="toolbar">
@@ -216,6 +266,11 @@
             </div>
 
             <div class="tool-group">
+              <button type="button" class="btn-tool" id="addTextBtn">+ Text</button>
+              <label class="btn-tool file-label">
+                + Photo
+                <input type="file" id="layerPhotoInput" accept="image/*" hidden />
+              </label>
               <label class="size-control">
                 <span>Size</span>
                 <input type="range" id="brushSize" min="4" max="36" value="14" />
@@ -226,7 +281,13 @@
                 <option value="starry_dusk">Starry Dusk</option>
                 <option value="midnight">Midnight Velvet</option>
                 <option value="sage">Sage Meadow</option>
+                <option value="solid">Solid Color</option>
               </select>
+              <input type="color" id="solidColorPicker" value="#FCE4DF" class="color-picker" aria-label="Solid background color" title="Pick a solid background color" />
+              <label class="btn-tool file-label">
+                BG Image
+                <input type="file" id="bgPhotoInput" accept="image/*" hidden />
+              </label>
               <button type="button" class="btn-tool" id="simPartnerBtn">Simulate Partner</button>
               <button type="button" class="btn-tool" id="undoBtn">Undo</button>
               <button type="button" class="btn-tool" id="clearBtn">Clear</button>
@@ -240,9 +301,9 @@
     <section class="section" id="backdrops">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">Six synced backdrops</span>
-          <h2>Paper grain by day, velvet sky by night.</h2>
-          <p>Switching the background updates both phones immediately so your canvas always matches the mood.</p>
+          <span class="kicker">Presets, solids &amp; photos</span>
+          <h2>Paper grain by day, velvet sky by night, or your favorite photo.</h2>
+          <p>Switching the background updates both phones immediately—choose from 6 artistic backdrops, 16 solid uni-colors, or import a shared photo from your gallery.</p>
         </div>
 
         <div class="backdrops-grid">
@@ -267,8 +328,10 @@
             <span>Sage Meadow</span>
           </div>
           <div class="backdrop-tile">
-            <div class="gradient-swatch g-lavender"></div>
-            <span>Cloud Dusk</span>
+            <div class="gradient-swatch g-solid">
+              <span>+ Solid / Photo</span>
+            </div>
+            <span>Custom Synced</span>
           </div>
         </div>
       </div>
@@ -286,7 +349,7 @@
           <div class="step-card">
             <span class="step-num">01</span>
             <h3>Install &amp; Sign In</h3>
-            <p>Install Duet Canvas on both Android phones and sign in securely with Google.</p>
+            <p>Install the updated Duet Canvas APK on both Android phones and sign in securely with Google.</p>
           </div>
           <div class="step-card">
             <span class="step-num">02</span>
@@ -295,8 +358,8 @@
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
-            <h3>Paint &amp; Pin</h3>
-            <p>Paint together in real time, then open Studio Settings to activate the Live Wallpaper and Home-Screen Widget.</p>
+            <h3>Paint, Layer &amp; Pin</h3>
+            <p>Paint, place draggable text or photos, toggle Dark Mode, and activate the Live Wallpaper and Home-Screen Widget in Studio Settings.</p>
           </div>
         </div>
       </div>
@@ -311,14 +374,14 @@
             <div>
               <span class="kicker">Included in this archive</span>
               <h2>Ready for your Android phone.</h2>
-              <p>The signed preview APK is bundled right beside this page in <code>./downloads/DuetCanvas.apk</code> so you can share or sideload it anytime.</p>
+              <p>The updated v2 signed preview APK is bundled right beside this page in <code>./downloads/DuetCanvas.apk</code> so you can share or sideload it anytime.</p>
               <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-lg">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12" />
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 21h14" />
                 </svg>
-                Download DuetCanvas.apk
+                Download DuetCanvas.apk (v2)
               </a>
             </div>
           </div>
@@ -346,7 +409,7 @@
         <img src="./assets/icon.jpg" alt="" class="brand-icon small" />
         <span class="brand-name">Duet Canvas</span>
       </div>
-      <p class="footer-note">Shared live painting studio, live wallpaper &amp; home widget for Android.</p>
+      <p class="footer-note">Shared live painting studio, live wallpaper &amp; home widget for Android &middot; v2.</p>
       <a href="#top" class="footer-top">Back to top &uarr;</a>
     </div>
   </footer>
