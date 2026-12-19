@@ -1,36 +1,46 @@
-Duet Canvas v1.8 — Website & Android APK Archive
+Duet Canvas v1.9 — Website & Android APK Archive
 ================================================
 
-What's New in v1.8:
+What's New in v1.9:
+- Scalable & Rotatable Brush Strokes in Select Mode:
+  * Pinch to resize and twist to rotate brush strokes around their center
+    with accurate hit-testing, selection outline, and real-time sync
+  * Supports up to 4.5x scaling, persisted cleanly in Firestore
+- Push Behind / Bring in Front Layer Ordering:
+  * New Back and Front buttons in the Select bar jump the selected object
+    behind or in front of the nearest overlapping layer
+  * Synced atomically via Firestore batch updates and preserved in the
+    Live Wallpaper and Home-Screen Widget
+- Streamlined Select Toolbar:
+  * Removed redundant +, -, and Rotate buttons since two-finger pinch/twist
+    handles scaling and rotation naturally
+- Custom Color Picker — Fixed Hue Slider & Visibility (Opacity):
+  * Fixed the rainbow Hue slider thumb so it sits centered directly on the
+    gradient track
+  * Added a Visibility opacity slider with checkerboard preview and 8-digit
+    hex (#AARRGGBB) support for translucent brushes and strokes (multi-pass
+    brushes fade smoothly as a single unified layer)
+- Emoji Visibility (Opacity) Control:
+  * Added a Visibility slider right inside the Emojis tray with live opacity
+    preview on every emoji chip before placement
+
+Also included from v1.8:
 - Code & Clickable Link Pairing Only (No Email Needed):
-  * Removed email-based pairing completely—pairing uses only your random
-    6-character code or shareable link:
+  * Pairing uses only your random 6-character code or shareable link:
     https://DuetCanvas.github.io/pair?code=XXXXXX
   * Includes GitHub Pages App Links support:
     - pair/index.html (opens Duet Canvas directly, offers Copy Code & APK link)
     - 404.html (ensures /pair links resolve cleanly on GitHub Pages)
     - .well-known/assetlinks.json (Android App Links verification for the APK)
 - Owner Confirmation Before Pairing:
-  * Opening a pairing link or entering a code sends a pending request instead
-    of auto-joining immediately
-  * Requesters see a waiting card with a Cancel Request button
-  * The canvas owner receives an in-app confirmation popup (Accept & Pair /
-    Decline) on either PairingScreen or StudioScreen
-  * Enforced at the database layer in Firestore security rules
+  * Requesters send a pending request; the canvas owner taps Accept & Pair or
+    Decline in an in-app confirmation popup (enforced by Firestore rules)
 - Crop, Scale, Move & Frame Controls for ALL Image Imports:
-  * Gallery photo layer, photo replacement, Instant Camera shots, AND
-    Background Images now all open in the interactive crop editor BEFORE
-    being placed on the canvas
-  * Two-finger pinch-to-zoom, drag-to-move, +/- zoom buttons & slider (1x–4x),
-    scrollable controls so nothing clips on small screens
-  * Gallery layers include 5 selectable frames (Rounded, Polaroid, Circle,
-    Editorial, Borderless); Instant Camera preserves its fixed minimal
-    rounded-square frame and top-left camera badge icon
+  * Gallery, photo replacement, Instant Camera, and Background Images all open
+    in the interactive crop editor before placement
 - Full-Bar Vertical Dragging (Fixed X, Variable Y):
-  * Drag anywhere on the top bar, contextual transform bar, or bottom tool dock
-    to slide them vertically out of the way while keeping taps and horizontal
-    scrolling intact
-  * Reopening the canvas resets every bar back to its original position
+  * Slide the top bar, transform bar, or bottom dock vertically out of the way;
+    reopening resets every bar cleanly
 
 GitHub Pages Setup (to activate clickable links):
 1. Upload the ENTIRE contents of this website/ folder (including the hidden
@@ -50,7 +60,7 @@ Contents:
 - styles.css                  Royal Iris & Slate Plum styles (Light & Dark)
 - app.js                      Interactive canvas demo
 - assets/                     High-resolution artwork & backdrop textures
-- downloads/DuetCanvas.apk    Signed Android preview APK (v1.8, API 24+)
+- downloads/DuetCanvas.apk    Signed Android preview APK (v1.9, API 24+)
 
 How to install the Android app:
 1. Copy downloads/DuetCanvas.apk to both Android phones (or download it from
