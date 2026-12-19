@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.duetcanvas.krmvqp",
+      "sha256_cert_fingerprints": [
+        "3A:A0:62:3B:72:16:E3:BA:DC:BA:8C:22:12:A7:04:1B:1F:38:B7:29:27:A1:3E:E2:D6:D4:B5:F9:EB:42:E7:AB"
+      ]
+    }
+  }
+]

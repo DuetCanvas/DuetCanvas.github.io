@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting — Duet Canvas</title>
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var lower = path.toLowerCase();
+      if (lower.indexOf("/pair") === 0) {
+        var params = new URLSearchParams(search);
+        var code = (params.get("code") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+        if (!code) {
+          var tail = path.split("/").filter(Boolean).pop() || "";
+          if (/^[A-Za-z0-9]{6}$/.test(tail)) code = tail.toUpperCase();
+        }
+        window.location.replace(code ? ("/pair/?code=" + encodeURIComponent(code)) : "/pair/");
+      } else {
+        window.location.replace("/" + search);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="/">Duet Canvas</a>&hellip;</p>
+</body>
+</html>

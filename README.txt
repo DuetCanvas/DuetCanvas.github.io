@@ -1,48 +1,61 @@
-Duet Canvas v1.7 — Website & Android APK Archive
+Duet Canvas v1.8 — Website & Android APK Archive
 ================================================
 
-What's New in v1.7:
-- Fixed Brush-Tap Behavior:
-  * Tapping while a brush is active no longer accidentally switches into selection
-- Email-Based User Pairing & Automatic Deep-Link Pairing:
-  * Pairing is anchored to your fixed Google email and derived 6-character code
-  * Exact-lookup SHA-256 email directory (pairEmails) lets partners enter an email
-    address or 6-character code
-  * Opening a duetcanvas://pair or https://duetcanvas.app/pair link pairs
-    automatically on launch when signed in
-  * Renamed "Leave Shared Canvas" to "Unpair Partner"
-- Gallery Image Crop & Framing Studio:
-  * Interactive pan/drag crop preview, zoom slider, and aspect ratios (1:1, 4:5,
-    4:3, Full) when importing from Gallery
-  * Five selectable frames: Rounded, Polaroid, Circle, Editorial, and Borderless
-  * Instant Camera photos keep the signature minimal rounded-square frame with
-    soft shadow and top-left camera badge icon
-- Scalable & Rotatable Emojis Above the Keyboard:
-  * Emoji panel now rises cleanly above the soft keyboard when open
-  * Emojis and stamps support pinch/toolbar scaling and 15-degree rotation
-- Notebook Artistic Background (17 Total):
-  * Added lined ivory Notebook ruled paper with double rose margin and punch holes
-- Vertically Draggable Studio Bars (Fixed X):
-  * Top presence bar and bottom transform toolbar drag smoothly along Y with fixed
-    X and reset to their default positions whenever you reopen the canvas
-- Reliable Home / Lock Screen Unlock Switching:
-  * Improved keyguard/unlock detection with ACTION_USER_UNLOCKED handling,
-    delayed unlock re-checks, and forced config reload on wake/visibility changes
+What's New in v1.8:
+- Code & Clickable Link Pairing Only (No Email Needed):
+  * Removed email-based pairing completely—pairing uses only your random
+    6-character code or shareable link:
+    https://DuetCanvas.github.io/pair?code=XXXXXX
+  * Includes GitHub Pages App Links support:
+    - pair/index.html (opens Duet Canvas directly, offers Copy Code & APK link)
+    - 404.html (ensures /pair links resolve cleanly on GitHub Pages)
+    - .well-known/assetlinks.json (Android App Links verification for the APK)
+- Owner Confirmation Before Pairing:
+  * Opening a pairing link or entering a code sends a pending request instead
+    of auto-joining immediately
+  * Requesters see a waiting card with a Cancel Request button
+  * The canvas owner receives an in-app confirmation popup (Accept & Pair /
+    Decline) on either PairingScreen or StudioScreen
+  * Enforced at the database layer in Firestore security rules
+- Crop, Scale, Move & Frame Controls for ALL Image Imports:
+  * Gallery photo layer, photo replacement, Instant Camera shots, AND
+    Background Images now all open in the interactive crop editor BEFORE
+    being placed on the canvas
+  * Two-finger pinch-to-zoom, drag-to-move, +/- zoom buttons & slider (1x–4x),
+    scrollable controls so nothing clips on small screens
+  * Gallery layers include 5 selectable frames (Rounded, Polaroid, Circle,
+    Editorial, Borderless); Instant Camera preserves its fixed minimal
+    rounded-square frame and top-left camera badge icon
+- Full-Bar Vertical Dragging (Fixed X, Variable Y):
+  * Drag anywhere on the top bar, contextual transform bar, or bottom tool dock
+    to slide them vertically out of the way while keeping taps and horizontal
+    scrolling intact
+  * Reopening the canvas resets every bar back to its original position
+
+GitHub Pages Setup (to activate clickable links):
+1. Upload the ENTIRE contents of this website/ folder (including the hidden
+   .well-known/assetlinks.json folder, pair/index.html, and 404.html) to the
+   root of your DuetCanvas.github.io GitHub repository.
+2. Enable GitHub Pages on the main branch root.
+3. Once live, https://DuetCanvas.github.io/pair?code=XXXXXX links become
+   clickable in messaging apps and open Duet Canvas directly on Android.
+   (If you later sign a separate Play/release APK with your own keystore, add
+   that keystore's SHA-256 fingerprint to .well-known/assetlinks.json.)
 
 Contents:
-- index.html                  Promotional landing page with interactive canvas demo
-- styles.css                  Royal Iris & Slate Plum styles (Light & Dark modes)
-- app.js                      Interactive canvas demo with text/photo layers & solid/image bg
+- index.html                  Promotional landing page with interactive demo
+- pair/index.html             Clickable pairing link landing & app launcher
+- 404.html                    GitHub Pages /pair route redirect helper
+- .well-known/assetlinks.json Android App Links verification file
+- styles.css                  Royal Iris & Slate Plum styles (Light & Dark)
+- app.js                      Interactive canvas demo
 - assets/                     High-resolution artwork & backdrop textures
-- downloads/DuetCanvas.apk    Signed Android preview APK (v1.7, Android 7.0+ / API 24+)
-
-How to preview the website:
-Open index.html in any modern web browser.
+- downloads/DuetCanvas.apk    Signed Android preview APK (v1.8, API 24+)
 
 How to install the Android app:
-1. Copy downloads/DuetCanvas.apk to both Android phones.
+1. Copy downloads/DuetCanvas.apk to both Android phones (or download it from
+   your GitHub Pages site).
 2. Open the APK file and allow installing from unknown apps if prompted.
-3. Launch Duet Canvas, sign in with Google, and tap your partner's pairing link
-   to pair automatically (or enter their Google email or 6-character code).
-4. Open Studio Settings to configure Home & Lock Screen live/static wallpaper
-   modes, toggle Dark Mode, or pin the cute 2x1 envelope widget.
+3. Launch Duet Canvas, sign in with Google, and share your 6-character code or
+   clickable https://DuetCanvas.github.io/pair link.
+4. Approve your partner's incoming request from the confirmation popup.
