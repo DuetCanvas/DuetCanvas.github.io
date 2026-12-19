@@ -1,24 +1,24 @@
 :root {
-  --bg: #fbf7f2;
-  --bg-tinted: #f4ece3;
-  --surface: #fffcf8;
-  --ink: #282024;
-  --muted: #6b5d63;
-  --line: #e5d9cc;
-  --header-bg: rgba(251, 247, 242, 0.88);
-  --pill-bg: rgba(255, 255, 255, 0.92);
-  --primary: #d45d53;
-  --primary-dark: #b6473e;
-  --primary-soft: #fce4df;
-  --sage: #5c8b7a;
-  --sage-soft: #dceee7;
-  --indigo: #6b60b5;
-  --indigo-soft: #e6e3f8;
-  --honey: #d99b38;
-  --honey-soft: #fbf0d9;
-  --code-ink: #472f07;
-  --shadow-lg: 0 28px 65px rgba(40, 32, 36, 0.14);
-  --shadow-md: 0 12px 32px rgba(40, 32, 36, 0.08);
+  --bg: #f8f6fc;
+  --bg-tinted: #efecf7;
+  --surface: #ffffff;
+  --ink: #1f1a2e;
+  --muted: #625a75;
+  --line: #ded7ec;
+  --header-bg: rgba(248, 246, 252, 0.88);
+  --pill-bg: rgba(255, 255, 255, 0.94);
+  --primary: #5e4ae3;
+  --primary-dark: #4534b5;
+  --primary-soft: #ece8ff;
+  --sage: #4e7d73;
+  --sage-soft: #daebe7;
+  --indigo: #7b6ef6;
+  --indigo-soft: #e8e6ff;
+  --honey: #9c5b9e;
+  --honey-soft: #f5e5f6;
+  --code-ink: #2c1e6e;
+  --shadow-lg: 0 28px 65px rgba(31, 26, 46, 0.14);
+  --shadow-md: 0 12px 32px rgba(31, 26, 46, 0.08);
   --radius-xl: 28px;
   --radius-lg: 22px;
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -27,23 +27,24 @@
 }
 
 [data-theme="dark"] {
-  --bg: #18141b;
-  --bg-tinted: #1f1a24;
-  --surface: #251f2b;
-  --ink: #f6efe8;
-  --muted: #c2b4bc;
-  --line: #3d3345;
-  --header-bg: rgba(24, 20, 27, 0.88);
-  --pill-bg: rgba(35, 29, 39, 0.92);
-  --primary: #e06d62;
-  --primary-dark: #c9584d;
-  --primary-soft: #4e2421;
-  --sage-soft: #214035;
-  --indigo-soft: #2c2748;
-  --honey-soft: #4d350c;
-  --code-ink: #f8d899;
-  --shadow-lg: 0 28px 65px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --bg: #12101a;
+  --bg-tinted: #181422;
+  --surface: #1c1826;
+  --ink: #f3effb;
+  --muted: #bcb4cf;
+  --line: #39324b;
+  --header-bg: rgba(18, 16, 26, 0.88);
+  --pill-bg: rgba(28, 24, 38, 0.94);
+  --primary: #8b7bf5;
+  --primary-dark: #7462ec;
+  --primary-soft: #2e2458;
+  --sage: #7cc0b2;
+  --sage-soft: #1d3c36;
+  --indigo-soft: #292452;
+  --honey-soft: #432446;
+  --code-ink: #d4c9ff;
+  --shadow-lg: 0 28px 65px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.32);
 }
 
 *,
@@ -197,7 +198,7 @@ code,
 .btn-primary {
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 10px 24px rgba(212, 93, 83, 0.28);
+  box-shadow: 0 10px 24px rgba(94, 74, 227, 0.28);
 }
 
 .btn-primary:hover { background: var(--primary-dark); }
@@ -217,15 +218,15 @@ code,
   padding: 72px 0 88px;
   overflow: hidden;
   background:
-    radial-gradient(640px 420px at 85% 18%, rgba(243, 193, 178, 0.34), transparent 70%),
-    radial-gradient(520px 380px at 12% 85%, rgba(167, 215, 197, 0.22), transparent 70%),
+    radial-gradient(640px 420px at 85% 18%, rgba(123, 110, 246, 0.20), transparent 70%),
+    radial-gradient(520px 380px at 12% 85%, rgba(78, 125, 115, 0.16), transparent 70%),
     var(--bg);
 }
 
 [data-theme="dark"] .hero {
   background:
-    radial-gradient(640px 420px at 85% 18%, rgba(212, 93, 83, 0.18), transparent 70%),
-    radial-gradient(520px 380px at 12% 85%, rgba(107, 96, 181, 0.20), transparent 70%),
+    radial-gradient(640px 420px at 85% 18%, rgba(123, 110, 246, 0.22), transparent 70%),
+    radial-gradient(520px 380px at 12% 85%, rgba(156, 91, 158, 0.18), transparent 70%),
     var(--bg);
 }
 
@@ -367,8 +368,8 @@ code,
   font-size: 0.92rem;
   font-weight: 600;
   white-space: nowrap;
-  border: 2px solid #d45d53;
-  box-shadow: 0 10px 24px rgba(40, 32, 36, 0.18);
+  border: 2px solid #5e4ae3;
+  box-shadow: 0 10px 24px rgba(31, 26, 46, 0.18);
 }
 
 .floating-cursor {
@@ -387,7 +388,7 @@ code,
   border-radius: 50%;
   background: var(--indigo);
   border: 2px solid #fff;
-  box-shadow: 0 4px 12px rgba(107, 96, 181, 0.45);
+  box-shadow: 0 4px 12px rgba(94, 74, 227, 0.45);
 }
 
 .cursor-tag {
@@ -415,19 +416,19 @@ code,
   padding: 9px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 26px rgba(40, 32, 36, 0.18);
+  box-shadow: 0 10px 26px rgba(31, 26, 46, 0.18);
 }
 
 .dock-dot {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #ece3d9;
+  background: #e8e2f3;
 }
 
 .dock-dot.active {
-  background: #fce4df;
-  box-shadow: inset 0 0 0 3px #d45d53;
+  background: #ece8ff;
+  box-shadow: inset 0 0 0 3px #5e4ae3;
 }
 
 .widget-card {
@@ -855,14 +856,40 @@ code,
   background: linear-gradient(165deg, #eef3ec 0%, #d9e5d8 52%, #c3d5c5 100%);
 }
 
+.g-marble {
+  background:
+    linear-gradient(125deg, rgba(164, 152, 198, 0.25) 0%, transparent 48%, rgba(196, 184, 255, 0.30) 100%),
+    linear-gradient(160deg, #f7f6fb 0%, #eae6f2 55%, #f4f2f8 100%);
+}
+
+.g-sunsetdusk {
+  background: linear-gradient(180deg, #432864 0%, #9b4f82 46%, #e79d7c 80%, #f5c99f 100%);
+}
+
+.g-watercolor {
+  background:
+    radial-gradient(ellipse at 25% 28%, rgba(123, 110, 246, 0.36), transparent 60%),
+    radial-gradient(ellipse at 74% 48%, rgba(156, 91, 158, 0.28), transparent 58%),
+    radial-gradient(ellipse at 42% 82%, rgba(78, 125, 115, 0.24), transparent 60%),
+    #f9f7fc;
+}
+
+.g-blueprint {
+  background-color: #21365c;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
 .g-solid {
-  background: linear-gradient(135deg, #fce4df 0%, #d7e6f5 48%, #d45d53 100%);
+  background: linear-gradient(135deg, #ece8ff 0%, #d7e6f5 48%, #5e4ae3 100%);
   display: grid;
   place-items: center;
   padding: 10px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #282024;
+  color: #1f1a2e;
 }
 
 /* Pairing Steps */
@@ -900,8 +927,8 @@ code,
 
 /* Download Card */
 .download-card {
-  background: linear-gradient(135deg, #241c28 0%, #342536 100%);
-  color: #f6efe8;
+  background: linear-gradient(135deg, #1b162d 0%, #2f2359 100%);
+  color: #f3effb;
   border-radius: var(--radius-xl);
   padding: 44px;
   display: grid;
@@ -924,7 +951,7 @@ code,
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 }
 
-.download-card .kicker { color: #f29b92; }
+.download-card .kicker { color: #c4b8ff; }
 
 .download-card h2 {
   font-family: var(--font-display);
