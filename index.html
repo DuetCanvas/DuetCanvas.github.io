@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Duet Canvas — One Living Canvas for Two Hands</title>
-  <meta name="description" content="An interactive shared touch-painting studio, live Android wallpaper, and cute 2×1 tap-to-paint widget for couples—with 10 expressive brushes (including glowing Sparkle), 12 varied artistic backdrops, custom color picker &amp; recents, and chronologically stacked selectable layers." />
+  <meta name="description" content="An interactive shared touch-painting studio, native-resolution live Android wallpaper, and cute 2×1 tap-to-paint widget for couples—with 10 expressive brushes, 12 varied artistic backdrops, custom color picker &amp; recents, and rock-solid cloud sync." />
   <link rel="icon" type="image/jpeg" href="./assets/icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,11 +49,11 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="status-dot"></span>
-            Version 4 &middot; Android Live Wallpaper &amp; Shared Studio
+            Version 5 &middot; Native-Res Live Wallpaper &amp; Shared Studio
           </div>
           <h1>One living canvas for <em>two hands</em>.</h1>
           <p class="hero-subtitle">
-            Paint together in real time with 10 expressive brushes (including glowing Sparkle), love stamps, styled text notes, and imported photos. Switch between 12 varied artistic backdrops, custom solid colors, or a synced shared photo background—in Light or Dark Mode.
+            Paint together in real time with 10 expressive brushes (including glowing Sparkle), love stamps, styled text notes, and imported photos. Displayed at crisp native 1:1 resolution on your live wallpaper with zero scaling blur—in Light or Dark Mode.
           </p>
           <div class="hero-actions">
             <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-lg">
@@ -62,12 +62,12 @@
                 <path d="m7 10 5 5 5-5" />
                 <path d="M5 21h14" />
               </svg>
-              Download v4 Android APK
+              Download v5 Android APK
             </a>
             <a href="#playground" class="btn btn-ghost btn-lg">Try live demo</a>
           </div>
           <p class="hero-meta">
-            Android 7.0+ (API 24) &middot; Version 4.0 &middot; ~30 MB &middot; Google Sign-In ready
+            Android 7.0+ (API 24) &middot; Version 5.0 &middot; ~29 MB &middot; Google Sign-In ready
           </p>
         </div>
 
@@ -105,30 +105,30 @@
       </div>
     </section>
 
-    <!-- What's New in v4 -->
+    <!-- What's New in v5 -->
     <section class="section section-tinted" id="whats-new">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">New in Version 4</span>
-          <h2>True layer stacking, custom colors, glowing sparkles &amp; rock-solid sync.</h2>
-          <p>Our fourth release refines every brush, backdrop, and color workflow—and fixes the permission error after clearing, leaving, and signing back in.</p>
+          <span class="kicker">New in Version 5</span>
+          <h2>Razor-sharp native live wallpaper &amp; rock-solid room creation.</h2>
+          <p>Our fifth release eliminates live wallpaper blur and scaling, and fixes the race condition that caused newly created canvases to show as no longer active.</p>
         </div>
 
         <div class="new-grid">
           <article class="new-card">
-            <span class="badge-new">Layering &amp; Brushes</span>
-            <h3>Chronological Stack + Glowing Sparkle</h3>
-            <p>Lines, stamps, text, and photos stack in order so you can paint right over photos while keeping text and photos selectable behind brushes. Sparkle stars now glow warmly, and opening Brushes auto-scrolls to your active tool.</p>
+            <span class="badge-new">Live Wallpaper</span>
+            <h3>Exact 1:1 Native Resolution</h3>
+            <p>Replaced the blurry 720&times;1280 intermediate image with full off-thread vector rendering directly at your phone&rsquo;s exact screen resolution—zero scaling, zero cropping, and crisp strokes, sparkles, and text.</p>
           </article>
           <article class="new-card">
-            <span class="badge-new">Color &amp; Background</span>
-            <h3>Custom Picker, Recents &amp; 12 Backdrops</h3>
-            <p>Palette opens with Custom Color first followed by your last-used hues and extra swatches. The Background tab adds a custom solid color picker plus Aurora Night, Terracotta Arch, Botanical Sage, Dreamy Lavender, Ocean Horizon, and Dot Journal.</p>
+            <span class="badge-new">Create &amp; Join Fix</span>
+            <h3>Zero Race-Condition Errors</h3>
+            <p>Room creation and joining now wait for server confirmation before opening listeners, ignore uncommitted pending writes, and verify canvas health directly with the server before ever unpairing a room.</p>
           </article>
           <article class="new-card">
-            <span class="badge-new">Sync &amp; Cute Widget</span>
-            <h3>Permission Fix &amp; Pillow 2&times;1 Widget</h3>
-            <p>Fixed listener cleanup and stale-room recovery so clearing, leaving, or signing out never triggers permission-denied errors. The 2&times;1 widget now wears a stitched pillow card with sparkles and pins straight from Settings.</p>
+            <span class="badge-new">All v4 Upgrades Included</span>
+            <h3>Chronological Stack, Colors &amp; Widget</h3>
+            <p>Includes 10 brushes (glowing Sparkle), chronological layer stacking with selectable text/photos behind brushes, custom color picker + recent swatches, 12 varied backdrops, and the cute pillow-shaped 2&times;1 widget.</p>
           </article>
         </div>
       </div>
@@ -220,7 +220,7 @@
       <div class="container">
         <div class="section-header">
           <span class="kicker">Interactive preview</span>
-          <h2>Test the v4 canvas right here.</h2>
+          <h2>Test the v5 canvas right here.</h2>
           <p>Paint with brushes, pick a solid uni-color or import a background image, add movable text notes or photo stickers, and drag/scale/rotate them on the canvas.</p>
         </div>
 
@@ -398,14 +398,14 @@
             <div>
               <span class="kicker">Included in this archive</span>
               <h2>Ready for your Android phone.</h2>
-              <p>The updated v4 signed preview APK is bundled right beside this page in <code>./downloads/DuetCanvas.apk</code> so you can share or sideload it anytime.</p>
+              <p>The updated v5 signed preview APK is bundled right beside this page in <code>./downloads/DuetCanvas.apk</code> so you can share or sideload it anytime.</p>
               <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-lg">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12" />
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 21h14" />
                 </svg>
-                Download DuetCanvas.apk (v4)
+                Download DuetCanvas.apk (v5)
               </a>
             </div>
           </div>
@@ -433,7 +433,7 @@
         <img src="./assets/icon.jpg" alt="" class="brand-icon small" />
         <span class="brand-name">Duet Canvas</span>
       </div>
-      <p class="footer-note">Shared live painting studio, live wallpaper &amp; home widget for Android &middot; v4.</p>
+      <p class="footer-note">Shared live painting studio, live wallpaper &amp; home widget for Android &middot; v5.</p>
       <a href="#top" class="footer-top">Back to top &uarr;</a>
     </div>
   </footer>
