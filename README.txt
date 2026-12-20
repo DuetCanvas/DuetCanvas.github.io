@@ -1,28 +1,35 @@
-Duet Canvas v1.9 — Website & Android APK Archive
+Duet Canvas v2.0 — Website & Android APK Archive
 ================================================
 
-What's New in v1.9:
-- Scalable & Rotatable Brush Strokes in Select Mode:
-  * Pinch to resize and twist to rotate brush strokes around their center
-    with accurate hit-testing, selection outline, and real-time sync
-  * Supports up to 4.5x scaling, persisted cleanly in Firestore
-- Push Behind / Bring in Front Layer Ordering:
-  * New Back and Front buttons in the Select bar jump the selected object
-    behind or in front of the nearest overlapping layer
-  * Synced atomically via Firestore batch updates and preserved in the
-    Live Wallpaper and Home-Screen Widget
-- Streamlined Select Toolbar:
-  * Removed redundant +, -, and Rotate buttons since two-finger pinch/twist
-    handles scaling and rotation naturally
-- Custom Color Picker — Fixed Hue Slider & Visibility (Opacity):
-  * Fixed the rainbow Hue slider thumb so it sits centered directly on the
-    gradient track
-  * Added a Visibility opacity slider with checkerboard preview and 8-digit
-    hex (#AARRGGBB) support for translucent brushes and strokes (multi-pass
-    brushes fade smoothly as a single unified layer)
-- Emoji Visibility (Opacity) Control:
-  * Added a Visibility slider right inside the Emojis tray with live opacity
-    preview on every emoji chip before placement
+What's New in v2.0:
+- New Home Hub (5 Spaces on Open):
+  * Featured Live Wallpaper Canvas hero card + balanced 2x2 grid for:
+    1. Live Wallpaper Canvas (full synced studio, live wallpaper & widget)
+    2. Shared Infinity Canvas (couple-synced blueprint board)
+    3. Personal Infinity Canvas (strictly private solo sketchbook)
+    4. Chat (couples private thread)
+    5. Haptic (luminous aurora light orbs & live vibration lounge)
+- Shared & Personal Infinity Canvases:
+  * Procedural fine blueprint graph lines centered at (0, 0)
+  * Two-finger pinch-to-zoom & drag-to-pan (plus one-handed Pan toggle)
+  * Move icon menu to jump to Last Object or Center (0, 0), with live coords
+  * Full brush engine, Select (pinch scale/rotate strokes), Back/Front layer
+    ordering, Color & Emoji Visibility sliders, Text, and cropped Photos
+  * Personal Infinity Canvas is strictly owner-only in Firestore security rules
+- Couples Chat:
+  * Private thread supporting text messages, quick emojis, cropped Gallery &
+    Instant Camera photos, and animated Heart Nudges with heartbeat vibration
+  * Full-screen photo preview and delete-own-message confirmation
+- Haptic Touch Lounge:
+  * Violet and warm rose aurora balls gravitating toward touch areas behind a
+    luminous blur layer so they radiate like soft light sources
+  * Real-time vibration feedback felt by the other partner + Pulse burst
+  * "Feel my own feedback too" checkbox persisted on your device
+
+Also included from v1.9:
+- Scalable & Rotatable Brush Strokes in Select Mode
+- Push Behind / Bring in Front Layer Ordering (Back / Front buttons)
+- Centered Hue slider & Visibility opacity sliders for custom colors & emojis
 
 Also included from v1.8:
 - Code & Clickable Link Pairing Only (No Email Needed):
@@ -60,7 +67,7 @@ Contents:
 - styles.css                  Royal Iris & Slate Plum styles (Light & Dark)
 - app.js                      Interactive canvas demo
 - assets/                     High-resolution artwork & backdrop textures
-- downloads/DuetCanvas.apk    Signed Android preview APK (v1.9, API 24+)
+- downloads/DuetCanvas.apk    Signed Android preview APK (v2.0, API 24+)
 
 How to install the Android app:
 1. Copy downloads/DuetCanvas.apk to both Android phones (or download it from
