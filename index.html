@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duet Canvas v2.0 — Five Spaces for Two Hands</title>
-  <meta name="description" content="Choose from Live Wallpaper Canvas, Shared Infinity Canvas, Personal Infinity Canvas, Couples Chat, and the Haptic Touch Lounge with blurred violet &amp; warm rose aurora light orbs and live vibration feedback." />
+  <title>Duet Canvas v3.0 — Home Wallpaper, Shared &amp; Private Spaces, Chat, Calls &amp; Haptic</title>
+  <meta name="description" content="Draw together on your Home Wallpaper, sketch in Shared Space or Private Space, chat with emoji reactions and read receipts, place 1-on-1 voice calls, and control 4-mode live haptics — even when the app is closed." />
   <link rel="icon" type="image/jpeg" href="./assets/icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,11 +58,11 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="status-dot"></span>
-            Version 2.0 &middot; Five Spaces: Wallpaper, Infinity, Chat &amp; Haptic
+            Version 3.0 &middot; Home Wallpaper, Shared Space, Private Space, Calls &amp; 4-Mode Haptic
           </div>
-          <h1>One living studio, <em>five shared spaces</em>.</h1>
+          <h1>Simple spaces for two, <em>always connected</em>.</h1>
           <p class="hero-subtitle">
-            Open Duet Canvas v2.0 and pick your space: <strong>Live Wallpaper Canvas</strong>, <strong>Shared Infinity Canvas</strong>, private <strong>Personal Infinity Canvas</strong> (blueprint grid with Move-to-Last / 0,0), <strong>Couples Chat</strong> (text, emojis, photos &amp; heart nudges), or <strong>Haptic</strong> aurora light orbs with live partner vibrations.
+            Open Duet Canvas v3.0 straight onto your Home screen and choose: <strong>Home Wallpaper</strong>, <strong>Shared Space</strong>, <strong>Private Space</strong> (both with custom backgrounds &amp; arrow-scrolled toolbars), <strong>Chat</strong> (voice calls, ticks, reactions &amp; vibrate-only alerts), or <strong>Haptic</strong> (4-mode precision touch controller).
           </p>
           <div class="hero-actions">
             <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-lg">
@@ -71,12 +71,12 @@
                 <path d="m7 10 5 5 5-5" />
                 <path d="M5 21h14" />
               </svg>
-              Download v2.0 Android APK
+              Download v3.0 Android APK
             </a>
             <a href="#playground" class="btn btn-ghost btn-lg">Try live demo</a>
           </div>
           <p class="hero-meta">
-            Android 7.0+ (API 24) &middot; Version 2.0 &middot; App Links ready for DuetCanvas.github.io
+            Android 7.0+ (API 24) &middot; Version 3.0 &middot; Free closed-app push worker included (no card required)
           </p>
         </div>
 
@@ -114,30 +114,30 @@
       </div>
     </section>
 
-    <!-- What's New in v2.0 -->
+    <!-- What's New in v3.0 -->
     <section class="section section-tinted" id="whats-new">
       <div class="container">
         <div class="section-header">
-          <span class="kicker">New in Version 2.0</span>
-          <h2>Your new couples hub with five distinct spaces.</h2>
-          <p>Launch right into a featured <strong>Live Wallpaper Canvas</strong> card and a balanced 2&times;2 grid for <strong>Shared Infinity Canvas</strong>, <strong>Personal Infinity Canvas</strong>, <strong>Chat</strong>, and <strong>Haptic</strong>.</p>
+          <span class="kicker">New in Version 3.0</span>
+          <h2>Clearer spaces, voice calls, reactions &amp; 4-mode haptic.</h2>
+          <p>Opens directly on your <strong>Home</strong> screen with top-right <strong>Settings</strong> (edit your name, alerts, call relay &amp; sign out), a <strong>Clear Canvas</strong> icon on <strong>Home Wallpaper</strong>, and custom backgrounds on both <strong>Shared Space</strong> and <strong>Private Space</strong>.</p>
         </div>
 
         <div class="new-grid">
           <article class="new-card">
-            <span class="badge-new">Endless Blueprint</span>
-            <h3>Shared &amp; Personal Infinity Canvases</h3>
-            <p>Pinch and drag freely across fine blueprint graph lines centered at <code>(0, 0)</code>. Tap the <strong>Move</strong> icon to jump straight to the last object or back to center. Personal Infinity stays strictly private to your account.</p>
+            <span class="badge-new">Chat &amp; Voice Calls</span>
+            <h3>Calls, Ticks &amp; Emoji Reactions</h3>
+            <p>Place 1-on-1 encrypted voice calls with automatic reconnect and network-interruption notices for both phones. Enjoy WhatsApp-style sent/delivered/seen checks, emoji reactions, and silent vibration-only alerts even when closed.</p>
           </article>
           <article class="new-card">
-            <span class="badge-new">Private Thread</span>
-            <h3>Couples Chat &amp; Heart Nudges</h3>
-            <p>Send text notes, quick emojis, cropped photos, and animated <strong>Heart Nudges</strong> that trigger a warm heartbeat vibration on your partner&rsquo;s phone.</p>
+            <span class="badge-new">4-Mode Touch</span>
+            <h3>Precision Haptic Controller</h3>
+            <p>First finger <strong>X = strength</strong>, <strong>Y = rate</strong>, two-finger <strong>pinch = pulse length</strong>. Double-tap anywhere to switch between <strong>Mode A</strong> (Continuous), <strong>Mode B</strong> (Grouped), <strong>Mode C</strong> (Variable), and <strong>Mode D</strong> (Random).</p>
           </article>
           <article class="new-card">
-            <span class="badge-new">Luminous Touch</span>
-            <h3>Haptic Aurora Light Orbs</h3>
-            <p>Glide across glowing violet and warm rose balls beneath a soft blur layer so they radiate like light sources—sending real vibrations to your partner, plus a <strong>Feel my own feedback too</strong> checkbox.</p>
+            <span class="badge-new">No Credit Card</span>
+            <h3>Free Closed-App Push Relay</h3>
+            <p>Includes a ready-to-deploy Cloudflare Worker script (<code>./worker/worker.js</code>) for 100,000 free requests/day. Batches multi-pulse haptic bursts cleanly so chat, haptics, and calls alert closed phones without any card.</p>
           </article>
         </div>
       </div>
@@ -196,7 +196,7 @@
               </svg>
             </div>
             <h3>Compact 2&times;1 Home Widget</h3>
-            <p>Pin a tiny blush-gradient shortcut widget (&ldquo;Tap to paint together&rdquo;) taking just 2&times;1 icon spaces—tap it anytime to jump straight into your shared studio.</p>
+            <p>Pin a tiny blush-gradient shortcut widget (&ldquo;Tap to paint together&rdquo;) taking just 2&times;1 icon spaces—tap it anytime to jump straight into your Home Wallpaper.</p>
           </article>
 
           <article class="feature-card">
@@ -229,7 +229,7 @@
       <div class="container">
         <div class="section-header">
           <span class="kicker">Interactive preview</span>
-          <h2>Test the v2.0 canvas right here.</h2>
+          <h2>Test the v3.0 canvas right here.</h2>
           <p>Paint with brushes, pick a solid uni-color or import a background image, add movable text notes or photo stickers, and drag/scale/rotate them on the canvas.</p>
         </div>
 
@@ -411,8 +411,8 @@
           </div>
           <div class="step-card">
             <span class="step-num">03</span>
-            <h3>Paint, Layer &amp; Pin</h3>
-            <p>Paint, place draggable text or photos, toggle Dark Mode, and activate the Live Wallpaper and Home-Screen Widget in Studio Settings.</p>
+            <h3>Draw, Call &amp; Personalize</h3>
+            <p>Open <strong>Settings</strong> from Home to change your name, paste your free push relay URL, activate Live Wallpaper, pin the widget, or switch Light &amp; Dark mode.</p>
           </div>
         </div>
       </div>
@@ -427,14 +427,14 @@
             <div>
               <span class="kicker">Included in this archive</span>
               <h2>Ready for your Android phone.</h2>
-              <p>The updated v2.0 signed preview APK is bundled right beside this page in <code>./downloads/DuetCanvas.apk</code> so you can share or sideload it anytime.</p>
+              <p>The updated v3.0 signed preview APK is bundled right beside this page in <code>./downloads/DuetCanvas.apk</code>, plus the free Cloudflare Worker push script in <code>./worker/</code>.</p>
               <a href="./downloads/DuetCanvas.apk" download="DuetCanvas.apk" class="btn btn-primary btn-lg">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12" />
                   <path d="m7 10 5 5 5-5" />
                   <path d="M5 21h14" />
                 </svg>
-                Download DuetCanvas.apk (v2.0)
+                Download DuetCanvas.apk (v3.0)
               </a>
             </div>
           </div>
@@ -444,11 +444,11 @@
             <ol>
               <li>Copy <strong>DuetCanvas.apk</strong> to both Android phones (or download it from this page).</li>
               <li>Open the file on your device and allow <em>Install unknown apps</em> if prompted.</li>
-              <li>Launch <strong>Duet Canvas</strong>, sign in with Google, and choose from Live Wallpaper Canvas, Shared Infinity Canvas, Personal Infinity Canvas, Chat, or Haptic.</li>
+              <li>Launch <strong>Duet Canvas</strong>, sign in with Google, and choose from <strong>Home Wallpaper</strong>, <strong>Shared Space</strong>, <strong>Private Space</strong>, <strong>Chat</strong>, or <strong>Haptic</strong>.</li>
             </ol>
             <div class="spec-row">
               <span>Package: <code>com.aistudio.duetcanvas.krmvqp</code></span>
-              <span>Version: 2.0 &middot; Android 7.0+ (API 24)</span>
+              <span>Version: 3.0 &middot; Android 7.0+ (API 24)</span>
             </div>
           </div>
         </div>
@@ -462,7 +462,7 @@
         <img src="./assets/icon.jpg" alt="" class="brand-icon small" />
         <span class="brand-name">Duet Canvas</span>
       </div>
-      <p class="footer-note">Live Wallpaper Canvas, Infinity Canvases, Couples Chat &amp; Haptic Touch Lounge &middot; v2.0.</p>
+      <p class="footer-note">Home Wallpaper, Shared Space, Private Space, Chat, Calls &amp; 4-Mode Haptic &middot; v3.0.</p>
       <a href="#top" class="footer-top">Back to top &uarr;</a>
     </div>
   </footer>

@@ -1,78 +1,56 @@
-Duet Canvas v2.0 — Website & Android APK Archive
-================================================
+Duet Canvas v3.0 — Website, Cloudflare Worker & Android APK Archive
+===================================================================
 
-What's New in v2.0:
-- New Home Hub (5 Spaces on Open):
-  * Featured Live Wallpaper Canvas hero card + balanced 2x2 grid for:
-    1. Live Wallpaper Canvas (full synced studio, live wallpaper & widget)
-    2. Shared Infinity Canvas (couple-synced blueprint board)
-    3. Personal Infinity Canvas (strictly private solo sketchbook)
-    4. Chat (couples private thread)
-    5. Haptic (luminous aurora light orbs & live vibration lounge)
-- Shared & Personal Infinity Canvases:
-  * Procedural fine blueprint graph lines centered at (0, 0)
-  * Two-finger pinch-to-zoom & drag-to-pan (plus one-handed Pan toggle)
-  * Move icon menu to jump to Last Object or Center (0, 0), with live coords
-  * Full brush engine, Select (pinch scale/rotate strokes), Back/Front layer
-    ordering, Color & Emoji Visibility sliders, Text, and cropped Photos
-  * Personal Infinity Canvas is strictly owner-only in Firestore security rules
-- Couples Chat:
-  * Private thread supporting text messages, quick emojis, cropped Gallery &
-    Instant Camera photos, and animated Heart Nudges with heartbeat vibration
-  * Full-screen photo preview and delete-own-message confirmation
-- Haptic Touch Lounge:
-  * Violet and warm rose aurora balls gravitating toward touch areas behind a
-    luminous blur layer so they radiate like soft light sources
-  * Real-time vibration feedback felt by the other partner + Pulse burst
-  * "Feel my own feedback too" checkbox persisted on your device
+What's New in v3.0:
+- Opens straight onto the Home page (no redirect to pairing on launch)
+- Top-right Settings button on Home (Sign Out moved inside Settings)
+- Plain-language names across app and website:
+  * Home Wallpaper (shared live home & lock wallpaper canvas)
+  * Shared Space (endless shared drawing board with background picker & toolbar arrows)
+  * Private Space (private endless sketchbook with background picker & toolbar arrows)
+  * Chat (messages, voice calls, delivered/seen ticks, emoji reactions & vibration-only alerts)
+  * Haptic (4-mode precision touch controller)
+  * Settings (edit display name, theme, partner link, closed-app push URL, optional TURN, sign out)
+- Home Wallpaper top-right button is now Clear Canvas (with confirmation popup)
+- Fixed exact 1:1 finger tracking when dragging photos inside the crop dialog
+- Chat Voice Calls (WebRTC 1-on-1 audio):
+  * Auto-reconnect when either side's internet drops
+  * Clear banner notifying both users who lost connection
+  * Free STUN built in + optional TURN fields in Settings for strict mobile data
+  * High-priority incoming call ring alert even when the app is closed
+- Chat Delivered / Seen Ticks (like WhatsApp) + Emoji Reactions + Vibration-Only Alerts
+- 4-Mode Precision Haptic Controller:
+  * First finger X = Amplitude (strength)
+  * First finger Y = Pulse repetition rate (top fast, bottom slow)
+  * Two-finger pinch distance = Pulse duration (20ms–260ms)
+  * Double-tap anywhere (or tap top-right Mode badge) to switch:
+    - Mode A: Continuous (consistent pulse spacing)
+    - Mode B: Grouped (pairs of pulses separated by longer pauses)
+    - Mode C: Variable (controlled wave variation in spacing)
+    - Mode D: Random (organic random spacing, duration & amplitude)
+  * Batched ~1/sec waveform bursts keep closed-app haptics well inside 100,000 free requests/day
 
-Also included from v1.9:
-- Scalable & Rotatable Brush Strokes in Select Mode
-- Push Behind / Bring in Front Layer Ordering (Back / Front buttons)
-- Centered Hue slider & Visibility opacity sliders for custom colors & emojis
-
-Also included from v1.8:
-- Code & Clickable Link Pairing Only (No Email Needed):
-  * Pairing uses only your random 6-character code or shareable link:
-    https://DuetCanvas.github.io/pair?code=XXXXXX
-  * Includes GitHub Pages App Links support:
-    - pair/index.html (opens Duet Canvas directly, offers Copy Code & APK link)
-    - 404.html (ensures /pair links resolve cleanly on GitHub Pages)
-    - .well-known/assetlinks.json (Android App Links verification for the APK)
-- Owner Confirmation Before Pairing:
-  * Requesters send a pending request; the canvas owner taps Accept & Pair or
-    Decline in an in-app confirmation popup (enforced by Firestore rules)
-- Crop, Scale, Move & Frame Controls for ALL Image Imports:
-  * Gallery, photo replacement, Instant Camera, and Background Images all open
-    in the interactive crop editor before placement
-- Full-Bar Vertical Dragging (Fixed X, Variable Y):
-  * Slide the top bar, transform bar, or bottom dock vertically out of the way;
-    reopening resets every bar cleanly
-
-GitHub Pages Setup (to activate clickable links):
-1. Upload the ENTIRE contents of this website/ folder (including the hidden
-   .well-known/assetlinks.json folder, pair/index.html, and 404.html) to the
-   root of your DuetCanvas.github.io GitHub repository.
-2. Enable GitHub Pages on the main branch root.
-3. Once live, https://DuetCanvas.github.io/pair?code=XXXXXX links become
-   clickable in messaging apps and open Duet Canvas directly on Android.
-   (If you later sign a separate Play/release APK with your own keystore, add
-   that keystore's SHA-256 fingerprint to .well-known/assetlinks.json.)
+Free Closed-App Push Setup (No Credit Card Required):
+See cloudflare-worker/README.md (also copied into website/worker/README.md) for the
+5-minute setup using Cloudflare's free tier (100,000 requests/day, no card needed).
+Once deployed, paste your Worker URL into Settings -> Closed-App Alerts on both phones.
 
 Contents:
 - index.html                  Promotional landing page with interactive demo
 - pair/index.html             Clickable pairing link landing & app launcher
 - 404.html                    GitHub Pages /pair route redirect helper
 - .well-known/assetlinks.json Android App Links verification file
+- worker/worker.js            Free Cloudflare Worker FCM HTTP v1 relay script
+- worker/README.md            Step-by-step push relay setup guide
 - styles.css                  Royal Iris & Slate Plum styles (Light & Dark)
 - app.js                      Interactive canvas demo
 - assets/                     High-resolution artwork & backdrop textures
-- downloads/DuetCanvas.apk    Signed Android preview APK (v2.0, API 24+)
+- downloads/DuetCanvas.apk    Signed Android preview APK (v3.0, API 24+)
 
 How to install the Android app:
 1. Copy downloads/DuetCanvas.apk to both Android phones (or download it from
    your GitHub Pages site).
 2. Open the APK file and allow installing from unknown apps if prompted.
-3. Launch Duet Canvas, sign in with Google, and share your 6-character code or
-   clickable https://DuetCanvas.github.io/pair link.
-4. Approve your partner's incoming request from the confirmation popup.
+3. Launch Duet Canvas, sign in with Google, and choose your space on Home.
+4. Optional for closed-app alerts & ringing: deploy worker/worker.js and paste
+   your Worker URL in Settings.
